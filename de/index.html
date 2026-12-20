@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KlikLingo — im Original lesen, per Klick übersetzen</title>
+<meta name="description" content="Chrome-Erweiterung für Sprachlerner: Wort anklicken, Wörterbucheintrag sehen, Wort speichern und mit Intervall-Wiederholung üben. Offline-Wörterbuch für 14 Sp">
+<meta property="og:title" content="KlikLingo — im Original lesen, per Klick übersetzen"><meta property="og:description" content="Chrome-Erweiterung für Sprachlerner: Wort anklicken, Wörterbucheintrag sehen, Wort speichern und mit Intervall-Wiederholung üben. Offline-Wörterbuch für 14 Sp"><meta property="og:type" content="website">
+<meta property="og:image" content="../img/promo_marquee_1400x560.png">
+<link rel="icon" href="../img/promo_tile_440x280.png">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#0f0b28;--bg2:#1a1340;--card:rgba(255,255,255,.06);--txt:#f2efff;--mut:#b9b0e6;--acc:#7c5cff;--acc2:#4f37c9}
+html{scroll-behavior:smooth}
+body{font:16px/1.55 -apple-system,'Segoe UI',Roboto,Arial,sans-serif;background:var(--bg);color:var(--txt)}
+a{color:#b7a6ff;text-decoration:none}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+header{display:flex;align-items:center;justify-content:space-between;padding:18px 0}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px}
+.logo{width:34px;height:34px;border-radius:9px;background:linear-gradient(160deg,#6d4bff,#3b2bb3);display:flex;align-items:center;justify-content:center;font-weight:800}
+nav a{margin-left:18px;color:var(--mut);font-size:14px}
+.hero{display:flex;gap:40px;align-items:center;padding:40px 0 30px;flex-wrap:wrap}
+.hero-txt{flex:1 1 460px}
+h1{font-size:44px;line-height:1.1;letter-spacing:-1px;margin-bottom:14px}
+h1 span{color:#a995ff}
+.lead{font-size:19px;color:var(--mut);margin-bottom:22px}
+.btn{display:inline-flex;align-items:center;gap:10px;background:linear-gradient(160deg,#7c5cff,#4f37c9);color:#fff;font-weight:700;padding:14px 22px;border-radius:12px;box-shadow:0 10px 26px rgba(90,60,230,.45)}
+.btn:hover{filter:brightness(1.08)}
+.badge{display:inline-block;background:var(--card);border:1px solid rgba(255,255,255,.14);color:var(--mut);padding:6px 12px;border-radius:99px;font-size:13px;margin:0 8px 12px 0}
+.hero-shot{flex:1 1 420px}
+.hero-shot img{width:100%;border-radius:16px;box-shadow:0 18px 44px rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.14)}
+h2{font-size:28px;margin:44px 0 16px}
+.muted{color:var(--mut)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:18px}
+.card b{display:block;margin-bottom:6px;font-size:17px}
+.card span{color:var(--mut);font-size:14.5px}
+.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+.shots a{display:block}
+.shots img{width:100%;border-radius:12px;border:1px solid rgba(255,255,255,.12)}
+#demo{background:linear-gradient(160deg,rgba(124,92,255,.22),rgba(0,0,0,.1));border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:22px;position:relative}
+#demo p{font-size:19px;line-height:1.9}
+#demo .w{cursor:pointer;border-radius:5px;padding:2px 3px;transition:background .15s}
+#demo .w:hover{background:rgba(124,92,255,.35)}
+#demo .w.on{background:#7c5cff;color:#fff}
+#bub{position:absolute;display:none;background:#151033;border:1px solid rgba(255,255,255,.25);border-radius:12px;padding:10px 14px;box-shadow:0 14px 34px rgba(0,0,0,.6);min-width:170px;z-index:5}
+#bub b{font-size:17px}
+#bub span{display:block;color:#cdc5ff;font-size:15px}
+#bub small{color:var(--mut);font-size:12px}
+.steps{counter-reset:s;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.steps div{background:var(--card);border-radius:14px;padding:18px;border:1px solid rgba(255,255,255,.1)}
+.steps div:before{counter-increment:s;content:counter(s);display:inline-flex;width:28px;height:28px;align-items:center;justify-content:center;border-radius:50%;background:var(--acc);font-weight:800;margin-bottom:8px}
+details{background:var(--card);border-radius:12px;padding:14px 18px;margin:8px 0;border:1px solid rgba(255,255,255,.08)}
+summary{cursor:pointer;font-weight:600}
+details p{color:var(--mut);margin-top:8px}
+footer{margin:50px 0 30px;color:var(--mut);font-size:13.5px;border-top:1px solid rgba(255,255,255,.1);padding-top:18px;display:flex;gap:18px;flex-wrap:wrap;justify-content:space-between}
+.lang a{margin-left:10px;color:var(--mut)}
+.lang a.cur{color:#fff;font-weight:700}
+</style></head>
+<body>
+<div class="wrap">
+<header>
+  <div class="brand"><div class="logo">K</div><span>KlikLingo</span></div>
+  <nav><a href="#feats">Funktionen</a><a href="#demo">Demo</a><a href="#shots">Screenshots</a><a href="#faq">FAQ</a></nav>
+</header>
+<section class="hero">
+  <div class="hero-txt">
+    <h1>Im Original lesen.<br><span>Per Klick übersetzen.</span></h1>
+    <p class="lead">Chrome-Erweiterung für Sprachlerner: Wort anklicken, Wörterbucheintrag sehen, Wort speichern und mit Intervall-Wiederholung üben. Offline-Wörterbuch für 14 Sprachen und EPUB/FB2/TXT/PDF-Leser — ohne Server, ohne Konto.</p>
+    <p><span class="badge">Kostenlos</span><span class="badge">Offline-Wörterbuch 14 Sprachen</span><span class="badge">934 000 Artikel</span><span class="badge">Ohne Konto</span><span class="badge">11 Sprachen in der Oberfläche</span></p>
+    <a class="btn" href="https://chromewebstore.google.com/detail/glfcbbcgmjgoojnplbacjhaelebpiijo" target="_blank" rel="noopener">🧩 Zu Chrome hinzufügen</a>
+  </div>
+  <div class="hero-shot"><img src="../img/kliklingo-demo.gif" alt="demo"></div>
+</section>
+
+<h2 id="demo">Direkt ausprobieren</h2>
+<div id="demo"><p class="muted" style="font-size:14.5px;margin-bottom:10px">Klicke auf ein Wort:</p>
+<p><span class="w">Deutsch</span> <span class="w">ist</span> <span class="w">eine</span> <span class="w">interessante</span> <span class="w">Sprache</span>. <span class="w">Der</span> <span class="w">Wortschatz</span> <span class="w">ist</span> <span class="w">relativ</span> <span class="w">leicht</span>, <span class="w">wenn</span> <span class="w">du</span> <span class="w">jeden</span> <span class="w">Text</span> <span class="w">im</span> <span class="w">Buch</span> <span class="w">verstehst</span> <span class="w">und</span> <span class="w">liest</span>.</p>
+<div id="bub"></div></div>
+
+<h2 id="feats">Funktionen</h2>
+<div class="grid"><div class="card"><b>Wort anklicken</b><span>Wörterbuchkarte: Übersetzung, Wortart, Aussprache. Satz markieren — ganzer Satz übersetzt.</span></div><div class="card"><b>Wörterbuch & Wiederholung</b><span>★ speichert das Wort. Lernkarten (Nochmal / Schwer / Gut / Leicht), Serie und Statistik.</span></div><div class="card"><b>Bekannte Wörter markieren</b><span>Gelernte Wörter werden auf Webseiten unterstrichen.</span></div><div class="card"><b>Buchleser</b><span>EPUB, FB2, TXT und PDF: eine Seite pro Bildschirm, Inhaltsverzeichnis, Lesefortschritt.</span></div><div class="card"><b>Zuletzt angesehen</b><span>Die letzten Wörter auf jeder Website; einklappbar, ziehbar, merkt den Scroll.</span></div><div class="card"><b>Offline & privat</b><span>Deine Daten bleiben auf dem Computer. Einziger externer Aufruf: markierter Text geht an Google Translate, wenn die Online-Übersetzung aktiv ist — abschaltbar.</span></div></div>
+
+<h2>Los geht’s</h2>
+<div class="steps"><div>Aus dem Chrome Web Store installieren.</div><div>Auf jeder Seite ein unbekanntes Wort anklicken.</div><div>Wörter speichern und regelmäßig wiederholen.</div></div>
+
+<h2 id="shots">Screenshots</h2>
+<div class="shots"><a href="../img/01_word_popup_1280x800.png" target="_blank"><img src="../img/01_word_popup_1280x800.png" alt="KlikLingo — im Original lesen, per Klick übersetzen" loading="lazy"></a><a href="../img/02_menu_1280x800.png" target="_blank"><img src="../img/02_menu_1280x800.png" alt="KlikLingo — im Original lesen, per Klick übersetzen" loading="lazy"></a><a href="../img/03_wordbook_1280x800.png" target="_blank"><img src="../img/03_wordbook_1280x800.png" alt="KlikLingo — im Original lesen, per Klick übersetzen" loading="lazy"></a><a href="../img/04_reader_1280x800.png" target="_blank"><img src="../img/04_reader_1280x800.png" alt="KlikLingo — im Original lesen, per Klick übersetzen" loading="lazy"></a><a href="../img/05_welcome_1280x800.png" target="_blank"><img src="../img/05_welcome_1280x800.png" alt="KlikLingo — im Original lesen, per Klick übersetzen" loading="lazy"></a></div>
+
+<h2 id="faq">Häufige Fragen</h2>
+<details><summary>Brauche ich Konto oder Internet?</summary><p>Nein. Wörterbuch, Wörter und Bücher werden lokal gespeichert und funktionieren offline. Internet braucht man nur für Satzübersetzungen via Google (Schalter in den Einstellungen).</p></details><details><summary>Wie viele Sprachen?</summary><p>14 Ausgangssprachen ins Russische; die Oberfläche gibt es in 11 Sprachen (Deutsch, Englisch, Französisch, Spanisch, Italienisch, Portugiesisch, Polnisch, Türkisch, Chinesisch, Japanisch, Russisch).</p></details><details><summary>Ist es kostenlos?</summary><p>Ja. Es wird einen optionalen Link geben, mit dem man den Autor unterstützen kann.</p></details><details><summary>Und meine Daten?</summary><p>Sie bleiben bei dir — siehe Datenschutzerklärung unten.</p></details>
+
+<footer>
+  <span>Kostenlose Chrome-Erweiterung · KlikLingo 1.3.1</span>
+  <span><a href="https://mbikoja.github.io/kliklingo/" target="_blank">Privacy / Конфиденциальность</a> · <a href="https://github.com/MbIKOJA/kliklingo/issues" target="_blank">GitHub Issues</a></span>
+  <span class="lang"><a class="" href="../index.html">RU</a> <a class="" href="../en/index.html">EN</a> <a class="cur" href="../de/index.html">DE</a> <a class="" href="../es/index.html">ES</a></span>
+</footer>
+</div>
+<script>
+const D={Sprache:['язык, речь','die Sprache, -n'],Deutsch:['немецкий','das Deutsch'],ist:['есть (глагол-связка)','sein — быть'],eine:['одна / неопр. артикль','ein — ж.р.'],interessante:['интересная','interessant — интересный'],Wortschatz:['словарный запас','der Wortschatz'],relativ:['относительно','relativ'],leicht:['легко / лёгкий','leicht'],Text:['текст','der Text, -e'],lesen:['читать','lesen — читать'],Buch:['книга','das Buch, ¨-er'],verstehen:['понимать','verstehen — понимать']};
+const bub=document.getElementById('bub');
+document.querySelectorAll('#demo .w').forEach(el=>{el.addEventListener('click',e=>{
+ document.querySelectorAll('#demo .w').forEach(x=>x.classList.remove('on'));el.classList.add('on');
+ const w=el.textContent.trim(); const t=D[w]||['перевод...','—'];
+ bub.innerHTML='<b>'+w+'</b><span>'+t[0]+'</span><small>'+(t[1]||'')+'</small>';
+ bub.style.display='block';
+ const r=el.getBoundingClientRect(), p=document.getElementById('demo').getBoundingClientRect();
+ let x=r.left-p.left; if(x+200>p.width) x=p.width-210; bub.style.left=x+'px'; bub.style.top=(r.bottom-p.top+8)+'px';
+});});
+document.addEventListener('click',e=>{if(!e.target.classList.contains('w')){bub.style.display='none';document.querySelectorAll('#demo .w').forEach(x=>x.classList.remove('on'));}});
+</script>
+</body></html>
